@@ -2,7 +2,19 @@
 
 **SentencePiece - Language-Independent Tokenization** — Language-independent tokenizer treating text as raw Unicode. Upgraded from a skill originally authored by @Orchestra-Research on GitHub.
 
-TODO: author a synopsis by hand before packaging -- never auto-extracted from source content. Recommended structure: what it does, when to reach for it, and why to trust this package (see the .aiskill spec's synopsis field). When converting a batch or cherry-picked list, every skill gets this same placeholder -- write each one's real synopsis afterward, same as capabilities/permissions.
+Covers SentencePiece, Google's language-independent unsupervised tokenizer that trains
+directly on raw text with no language-specific pre-tokenization rules -- installation (Python
+and from-source C++), training a model from the command line or Python API, and
+encode/decode usage. Positioned specifically for multilingual models and CJK (Chinese,
+Japanese, Korean) text, where language-specific tokenization rules don't generalize, and
+for deployments where its ~6MB footprint and deterministic vocabulary matter.
+
+Reach for this whenever a task needs multilingual or CJK-aware tokenization, reproducible
+deterministic vocabularies, or a lightweight tokenizer with no pre-tokenization step.
+
+Converted from Orchestra-Research's AI-Research-SKILLs collection under an MIT license,
+verified against the Cup and Ring Registry -- its content is unmodified from the original
+author's instructions beyond the mechanical .aiskill packaging conversion.
 
 | | |
 |---|---|
@@ -24,9 +36,8 @@ Language-independent tokenizer treating text as raw Unicode. Upgraded from a ski
 
 Before using this skill, ensure the following are available in the AI agent's environment:
 
-- Python 3.8 or later
-- [Add any pip packages, e.g. `pip install pyyaml weasyprint`]
-- [Add any system tools, e.g. `git`, `gh` CLI]
+- Python: `pip install sentencepiece`
+- C++ (optional, from source): CMake + a C++ compiler
 
 ---
 
